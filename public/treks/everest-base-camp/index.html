@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-light="morning">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#dfe6ea">
+  <title>Everest Base Camp trek · Interactive 3D map · WorldLayer</title>
+  <meta name="description" content="Explore the 12-day Everest Base Camp trek on real 3D terrain: the route day by day, the altitude profile, overnight villages and the peaks along the way.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Everest Base Camp · Interactive 3D trek map">
+  <meta property="og:description" content="Twelve days from Lukla to Base Camp and Kala Patthar, on real terrain. Day by day, metre by metre.">
+  <meta property="og:url" content="https://worldlayer.si/treks/everest-base-camp">
+  <meta property="og:site_name" content="WorldLayer">
+  <meta property="og:image" content="https://worldlayer.si/treks/everest-base-camp/social-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A 3D map of the Everest Base Camp trek, from Lukla to Base Camp, on real terrain.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://worldlayer.si/treks/everest-base-camp">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" href="/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="/engine/map.js">
+  <link rel="modulepreload" href="/app/trek.js">
+  <link rel="stylesheet" href="/app/trek.css">
+  <script defer src="/config.js"></script>
+  <script type="module" src="/app/trek.js"></script>
+</head>
+<body>
+  <div class="app" id="app" data-trek="/treks/everest-base-camp/trek.json">
+    <div class="stage">
+      <canvas id="map" tabindex="0" role="img" aria-label="Interactive 3D map of the Everest Base Camp trek. Drag to rotate, scroll to zoom, or use the arrow keys when focused. The itinerary panel lists every day."></canvas>
+      <div class="labels" id="labels"></div>
+    </div>
+
+    <header class="topbar">
+      <div class="title-card glass">
+        <a class="mark" href="/" aria-label="WorldLayer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 4.8-9 4.8-9-4.8Z"/><path d="m3 12.2 9 4.8 9-4.8M3 16.4l9 4.8 9-4.8"/></svg></a>
+        <div class="title-text">
+          <h1 id="trek-title">Everest Base Camp</h1>
+          <p id="trek-facts">Khumbu, Nepal</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="pill glass lg-refract embed-open" id="open-full" href="/treks/everest-base-camp" target="_blank" rel="noopener" aria-label="Open the full map in a new tab">Open map <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-7 7M10 5H5v14h14v-5"/></svg></a>
+        <button class="pill glass lg-refract share-button" id="share-button" aria-label="Share or embed this map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 12v7h14v-7"/></svg><span>Share</span></button>
+        <button class="pill primary book-button" id="book-button"><span class="dot" aria-hidden="true"></span><span class="label-long" id="book-label">Book this trek</span><span class="label-short" aria-hidden="true">Book</span></button>
+      </div>
+    </header>
+
+    <aside class="panel glass" id="panel" aria-label="Itinerary">
+      <div class="panel-handle" id="panel-handle" role="button" tabindex="0" aria-label="Expand itinerary" aria-expanded="false"></div>
+      <div class="panel-scroll" id="panel-scroll">
+        <section class="overview" id="overview" aria-labelledby="overview-heading">
+          <p class="eyebrow" id="overview-heading">Trek overview</p>
+          <p class="summary" id="trek-summary"></p>
+          <dl class="facts" id="trek-stats"></dl>
+          <button class="play-cta" id="play-cta"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5Z"/></svg><span>Play the whole trek</span></button>
+        </section>
+        <div class="days-heading"><h2>Day by day</h2><button id="show-overview" hidden>Overview</button></div>
+        <ol class="days" id="days"></ol>
+      </div>
+    </aside>
+
+    <section class="profile glass" id="profile" aria-label="Elevation profile">
+      <button class="profile-play" id="play-button" aria-label="Play the trek">
+        <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5Z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg>
+      </button>
+      <div class="profile-body">
+        <div class="profile-top">
+          <p class="eyebrow" id="profile-caption">Altitude</p>
+          <p class="profile-legend" aria-hidden="true"><span><i></i>Trail</span><span><i class="sleep"></i>Sleeping altitude</span></p>
+        </div>
+        <div class="profile-chart" id="profile-chart"></div>
+        <div class="profile-tip" id="profile-tip" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <div class="tools glass" role="toolbar" aria-label="Map controls">
+      <button id="zoom-in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button id="zoom-out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <span class="sep tool-optional" aria-hidden="true"></span>
+      <button id="compass" aria-label="Face north" title="Face north"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><g class="compass-needle" id="compass-needle"><path class="n" d="m12 5.5 2.2 6.5h-4.4Z"/><path d="m12 18.5-2.2-6.5h4.4Z"/></g></svg></button>
+      <button id="light-button" aria-label="Change the light" title="Change the light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></button>
+      <button id="fullscreen-button" class="tool-optional" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    </div>
+
+    <p class="readout glass" id="readout" aria-hidden="true"></p>
+    <p class="hint glass" id="hint">Drag to rotate · Right-drag to move · Scroll to zoom</p>
+    <footer class="credits" id="credits"></footer>
+
+    <div class="loader" id="loader" role="status" aria-live="polite">
+      <div class="loader-card glass">
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 4.8-9 4.8-9-4.8Z"/><path d="m3 12.2 9 4.8 9-4.8M3 16.4l9 4.8 9-4.8"/></svg></span>
+        <h2>Everest Base Camp</h2>
+        <div class="loader-bar"><span id="loader-bar"></span></div>
+        <p id="loader-text">Loading terrain</p>
+      </div>
+    </div>
+
+    <p class="sr-only" id="announcer" aria-live="polite"></p>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <dialog id="book-dialog" class="glass" aria-labelledby="book-title">
+    <button class="dialog-close" data-close aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="m2 2 10 10M12 2 2 12"/></svg></button>
+    <div class="dialog-inner">
+      <p class="eyebrow">Everest Base Camp · 12 days</p>
+      <h2 id="book-title">Ready when you are</h2>
+      <dl class="book-summary" id="book-summary"></dl>
+      <div class="demo-note"><p><strong>This is a demo.</strong> <span id="book-note"></span></p></div>
+      <div class="dialog-actions">
+        <a class="pill primary" id="contact-link" href="#"><span class="dot" aria-hidden="true"></span>Get a map like this for your tour</a>
+        <button class="pill quiet" data-close>Back to the map</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="share-dialog" class="glass" aria-labelledby="share-title">
+    <button class="dialog-close" data-close aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="m2 2 10 10M12 2 2 12"/></svg></button>
+    <div class="dialog-inner">
+      <h2 id="share-title">Share this trek</h2>
+      <p>Send the map, or put it on your own website.</p>
+      <div class="field">
+        <label for="share-url">Link</label>
+        <div class="copy-row"><input id="share-url" readonly><button class="pill primary" data-copy="share-url">Copy</button></div>
+        <label class="toggle"><input type="checkbox" id="share-day"> <span id="share-day-label">Open on the current day</span></label>
+      </div>
+      <div class="field">
+        <label for="embed-code">Embed on your site</label>
+        <div class="copy-row"><textarea id="embed-code" readonly></textarea><button class="pill primary" data-copy="embed-code">Copy</button></div>
+      </div>
+      <div class="dialog-actions">
+        <button class="pill quiet" id="save-image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h3l1.5-2h5L16 7h3v12H5Z"/><circle cx="12" cy="13" r="3.2"/></svg>Save this view as an image</button>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript">This interactive trek map needs JavaScript and WebGL.</p></noscript>
+</body>
+</html>

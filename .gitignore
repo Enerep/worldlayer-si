@@ -2,5 +2,7 @@
 .env
 .env.*
 .vercel/
+.claude/
+.cache/
 __pycache__/
 *.pyc

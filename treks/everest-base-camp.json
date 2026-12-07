@@ -1,0 +1,163 @@
+{
+  "id": "everest-base-camp",
+  "title": "Everest Base Camp",
+  "subtitle": "The classic trek to the foot of the world's highest mountain",
+  "region": "Khumbu",
+  "country": "Nepal",
+  "season": "Mar–May · Sep–Nov",
+  "grade": "Challenging",
+  "summary": "Twelve days through Sherpa villages, monasteries and glacier moraine to Everest Base Camp and the sunrise viewpoint of Kala Patthar, with two rest days to adjust to the altitude.",
+  "bounds": { "south": 27.655, "west": 86.655, "north": 28.04, "east": 87.0 },
+  "zoom": 12,
+  "verticalScale": 1.0,
+  "booking": {
+    "label": "Book this trek",
+    "note": "On your website, this button opens your booking page or enquiry form."
+  },
+  "flights": {
+    "hub": { "name": "Kathmandu", "lat": 27.6966, "lon": 85.3591 },
+    "airport": "lukla"
+  },
+  "stops": {
+    "lukla": { "name": "Lukla", "lat": 27.687, "lon": 86.730, "ele": 2860, "kind": "airport", "osm": "Lukla" },
+    "phakding": { "name": "Phakding", "lat": 27.7397, "lon": 86.7127, "ele": 2610, "kind": "village", "osm": "Phakding" },
+    "monjo": { "name": "Monjo", "lat": 27.7714, "lon": 86.7225, "via": true, "osm": "Monjo" },
+    "namche": { "name": "Namche Bazaar", "lat": 27.8053, "lon": 86.7133, "ele": 3440, "kind": "village", "osm": "Namche" },
+    "everestview": { "name": "Everest View Hotel", "lat": 27.8158, "lon": 86.7225, "ele": 3880, "kind": "viewpoint", "osm": "Everest View" },
+    "khumjung": { "name": "Khumjung", "lat": 27.8186, "lon": 86.7158, "via": true, "osm": "Khumjung" },
+    "phunkithenga": { "name": "Phunki Thenga", "lat": 27.8278, "lon": 86.7556, "via": true, "osm": ["Phunki", "Phungi"] },
+    "tengboche": { "name": "Tengboche", "lat": 27.8361, "lon": 86.7642, "ele": 3860, "kind": "monastery", "osm": ["Tengboche", "Thyangboche"] },
+    "pangboche": { "name": "Pangboche", "lat": 27.8578, "lon": 86.7944, "via": true, "osm": "Pangboche" },
+    "dingboche": { "name": "Dingboche", "lat": 27.8925, "lon": 86.8311, "ele": 4410, "kind": "village", "osm": "Dingboche" },
+    "nangkartshang": { "name": "Nangkartshang ridge", "lat": 27.9035, "lon": 86.8300, "ele": 5080, "kind": "viewpoint", "osm": ["Nangkar", "Nagarjun"] },
+    "thukla": { "name": "Thukla", "lat": 27.9142, "lon": 86.8142, "via": true, "osm": ["Thukla", "Dughla", "Duglha"] },
+    "lobuche": { "name": "Lobuche", "lat": 27.9483, "lon": 86.8103, "ele": 4940, "kind": "village", "osm": "Lobuche" },
+    "gorakshep": { "name": "Gorak Shep", "lat": 27.9806, "lon": 86.8289, "ele": 5164, "kind": "village", "osm": ["Gorak Shep", "Gorakshep"] },
+    "ebc": { "name": "Everest Base Camp", "lat": 28.0026, "lon": 86.8528, "ele": 5364, "kind": "camp", "osm": ["Everest Base Camp", "Base Camp"] },
+    "kalapatthar": { "name": "Kala Patthar", "lat": 27.9958, "lon": 86.8286, "ele": 5644, "kind": "viewpoint", "osm": ["Kala Patthar", "Kala Pattar", "Kalapatthar"] },
+    "pheriche": { "name": "Pheriche", "lat": 27.8950, "lon": 86.8197, "ele": 4371, "kind": "village", "osm": "Pheriche" }
+  },
+  "peaks": [
+    { "name": "Everest", "lat": 27.9881, "lon": 86.9250, "ele": 8849, "osm": ["Mount Everest", "Everest", "Sagarmatha"], "rank": 1, "snap": 900 },
+    { "name": "Lhotse", "lat": 27.9617, "lon": 86.9333, "ele": 8516, "osm": "Lhotse", "rank": 1, "snap": 700 },
+    { "name": "Nuptse", "lat": 27.9672, "lon": 86.8858, "ele": 7861, "osm": "Nuptse", "rank": 1, "snap": 600 },
+    { "name": "Ama Dablam", "lat": 27.8617, "lon": 86.8614, "ele": 6812, "osm": "Ama Dablam", "rank": 1, "snap": 600 },
+    { "name": "Pumori", "lat": 28.0153, "lon": 86.8281, "ele": 7161, "osm": "Pumori", "rank": 1, "snap": 600 },
+    { "name": "Changtse", "lat": 28.0247, "lon": 86.9136, "ele": 7543, "osm": "Changtse", "rank": 2 },
+    { "name": "Baruntse", "lat": 27.8714, "lon": 86.9817, "ele": 7129, "osm": "Baruntse", "rank": 2 },
+    { "name": "Kangtega", "lat": 27.7950, "lon": 86.8183, "ele": 6782, "osm": "Kangtega", "rank": 2 },
+    { "name": "Thamserku", "lat": 27.7867, "lon": 86.7878, "ele": 6623, "osm": "Thamserku", "rank": 2 },
+    { "name": "Taboche", "lat": 27.8994, "lon": 86.7994, "ele": 6495, "osm": "Taboche", "rank": 2 },
+    { "name": "Cholatse", "lat": 27.9183, "lon": 86.7678, "ele": 6440, "osm": "Cholatse", "rank": 2 },
+    { "name": "Kusum Kanguru", "lat": 27.7286, "lon": 86.7908, "ele": 6367, "osm": "Kusum", "rank": 2 },
+    { "name": "Kongde Ri", "lat": 27.7833, "lon": 86.6500, "ele": 6187, "osm": "Kongde", "rank": 2 },
+    { "name": "Island Peak", "lat": 27.9217, "lon": 86.9353, "ele": 6165, "osm": ["Island Peak", "Imja Tse"], "rank": 2 },
+    { "name": "Lobuche East", "lat": 27.9667, "lon": 86.7833, "ele": 6119, "osm": ["Lobuche East", "Lobuche Peak", "Lobuche"], "rank": 2 },
+    { "name": "Khumbila", "lat": 27.8500, "lon": 86.7250, "ele": 5761, "osm": ["Khumbila", "Khumbi Yul Lha"], "rank": 2 }
+  ],
+  "days": [
+    {
+      "title": "Fly to Lukla, walk to Phakding",
+      "route": ["lukla", "phakding"],
+      "sleep": "phakding",
+      "hours": "3–4 h",
+      "flight": "in",
+      "text": "A 35-minute mountain flight lands on Lukla's short, sloping airstrip. The first walk is an easy one, mostly downhill past prayer wheels and carved mani stones to the Dudh Koshi river.",
+      "highlights": ["Mountain flight", "Mani stones", "Dudh Koshi river"]
+    },
+    {
+      "title": "Up to Namche Bazaar",
+      "route": ["phakding", "monjo", "namche"],
+      "sleep": "namche",
+      "hours": "5–6 h",
+      "text": "Follow the river north on long suspension bridges and enter Sagarmatha National Park at Monjo. A steady final climb leads to Namche, with a first glimpse of Everest on the way up if the sky is clear.",
+      "highlights": ["Sagarmatha National Park", "Suspension bridges", "First view of Everest"]
+    },
+    {
+      "title": "Rest day in Namche",
+      "route": ["namche", "everestview", "khumjung", "namche"],
+      "sleep": "namche",
+      "hours": "3–4 h",
+      "rest": true,
+      "text": "Climb high, sleep low. A morning hike above town to the Everest View Hotel terrace, then down through Khumjung village. The afternoon is free in Namche.",
+      "highlights": ["Everest View Hotel", "Khumjung village", "Namche market"]
+    },
+    {
+      "title": "Namche to Tengboche",
+      "route": ["namche", "phunkithenga", "tengboche"],
+      "sleep": "tengboche",
+      "hours": "5–6 h",
+      "text": "A high, level path along the valley side opens up views of Ama Dablam. It drops to the river at Phunki Thenga, then climbs through pine and rhododendron to Tengboche Monastery.",
+      "highlights": ["Ama Dablam views", "Tengboche Monastery", "Rhododendron forest"]
+    },
+    {
+      "title": "Into the Imja valley",
+      "route": ["tengboche", "pangboche", "dingboche"],
+      "sleep": "dingboche",
+      "hours": "5–6 h",
+      "text": "Down to the river and up to Pangboche, home of the Khumbu's oldest monastery. Above the treeline the valley opens out to the stone-walled fields of Dingboche.",
+      "highlights": ["Pangboche Monastery", "Above the treeline", "Imja valley"]
+    },
+    {
+      "title": "Rest day in Dingboche",
+      "route": ["dingboche", "nangkartshang", "dingboche"],
+      "sleep": "dingboche",
+      "hours": "4–5 h",
+      "rest": true,
+      "text": "A steep morning climb on the ridge above the village to around 5,080 m. On a clear day Makalu, the world's fifth-highest mountain, rises to the east. Back down to Dingboche to sleep.",
+      "highlights": ["Nangkartshang ridge", "Makalu view", "Lhotse south face"]
+    },
+    {
+      "title": "Dingboche to Lobuche",
+      "route": ["dingboche", "thukla", "lobuche"],
+      "sleep": "lobuche",
+      "hours": "5–6 h",
+      "text": "A gentle climb above the Pheriche valley to Thukla, then up the steep Thukla Pass, lined with memorials to climbers lost on Everest. The trail then follows the Khumbu Glacier's moraine to Lobuche.",
+      "highlights": ["Thukla Pass memorials", "Khumbu Glacier", "Nuptse views"]
+    },
+    {
+      "title": "Everest Base Camp",
+      "route": ["lobuche", "gorakshep", "ebc", "gorakshep"],
+      "sleep": "gorakshep",
+      "hours": "7–8 h",
+      "text": "The big day. Walk to Gorak Shep, the last settlement, and leave your bags. Then follow the moraine to Base Camp at the foot of the Khumbu Icefall, and return to Gorak Shep to sleep.",
+      "highlights": ["Gorak Shep", "Khumbu Icefall", "Everest Base Camp"]
+    },
+    {
+      "title": "Kala Patthar, down to Pheriche",
+      "route": ["gorakshep", "kalapatthar", "gorakshep", "lobuche", "thukla", "pheriche"],
+      "sleep": "pheriche",
+      "hours": "7–8 h",
+      "text": "An early start for Kala Patthar, the trek's highest point and the classic view of Everest's summit at sunrise. Then a long descent to Pheriche, where the thicker air makes for better sleep.",
+      "highlights": ["Sunrise on Everest", "Highest point, 5,644 m", "Pheriche"]
+    },
+    {
+      "title": "Back down to Namche",
+      "route": ["pheriche", "pangboche", "tengboche", "phunkithenga", "namche"],
+      "sleep": "namche",
+      "hours": "6–7 h",
+      "text": "A long, mostly downhill day past Pangboche and Tengboche, back to the shops and bakeries of Namche, nearly a thousand metres lower.",
+      "highlights": ["Pangboche", "Tengboche", "Namche bakeries"]
+    },
+    {
+      "title": "Namche to Lukla",
+      "route": ["namche", "monjo", "phakding", "lukla"],
+      "sleep": "lukla",
+      "hours": "6–7 h",
+      "text": "The last day on foot. Down the valley and back across the high bridges, then a final climb to Lukla for a farewell evening with your trekking crew.",
+      "highlights": ["Hillary Bridge", "Dudh Koshi river", "Farewell evening"]
+    },
+    {
+      "title": "Fly back to Kathmandu",
+      "route": [],
+      "sleep": null,
+      "flight": "out",
+      "text": "A morning flight back to Kathmandu, weather permitting. Mountain flights are often delayed by cloud, so keep a spare day before your flight home.",
+      "highlights": ["Mountain flight", "Spare day advised"]
+    }
+  ],
+  "attribution": [
+    { "label": "© OpenStreetMap contributors", "short": "© OpenStreetMap", "url": "https://www.openstreetmap.org/copyright" },
+    { "label": "Terrain: Mapzen Terrain Tiles, SRTM / GMTED2010", "short": "Terrain: Mapzen, SRTM", "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md" }
+  ]
+}
